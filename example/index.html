@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NearbyJS — example</title>
+    <script type="importmap">
+      {
+        "imports": {
+          "react": "https://esm.sh/react@18.3.1",
+          "react-dom/client": "https://esm.sh/react-dom@18.3.1/client"
+        }
+      }
+    </script>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --border: color-mix(in srgb, currentColor 18%, transparent);
+        --muted: color-mix(in srgb, currentColor 55%, transparent);
+        --accent: #2563eb;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        line-height: 1.5;
+        display: flex;
+        justify-content: center;
+        padding: 2rem 1rem;
+      }
+      main { width: 100%; max-width: 34rem; }
+      h1 { font-size: 1.4rem; margin: 0 0 0.25rem; }
+      p.tagline { margin: 0 0 1.5rem; color: var(--muted); font-size: 0.95rem; }
+      form { display: grid; gap: 0.75rem; }
+      .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+      label { display: grid; gap: 0.25rem; font-size: 0.8rem; color: var(--muted); }
+      input, select, button {
+        font: inherit;
+        padding: 0.5rem 0.65rem;
+        border: 1px solid var(--border);
+        border-radius: 0.5rem;
+        background: transparent;
+        color: inherit;
+        width: 100%;
+      }
+      button.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: white;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      button.primary:disabled { opacity: 0.6; cursor: wait; }
+      button.link {
+        border: none;
+        width: auto;
+        padding: 0.25rem 0.5rem;
+        color: var(--accent);
+        cursor: pointer;
+        font-size: 0.85rem;
+      }
+      .presets { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+      .presets button {
+        width: auto;
+        padding: 0.25rem 0.7rem;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        cursor: pointer;
+      }
+      .card {
+        margin-top: 1.5rem;
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 1rem 1.25rem;
+      }
+      .card h2 { margin: 0 0 0.25rem; font-size: 1.1rem; }
+      .card .meta { color: var(--muted); font-size: 0.9rem; }
+      .card a { color: var(--accent); }
+      .empty { color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

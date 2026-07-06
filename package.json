@@ -1,0 +1,32 @@
+{
+  "name": "nearbyjs",
+  "version": "1.0.0",
+  "description": "Find the single best nearby point of interest from a coordinate and a natural-language query, powered by OpenStreetMap and Overpass.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage"
+  },
+  "keywords": [
+    "openstreetmap",
+    "overpass",
+    "poi",
+    "geolocation",
+    "nearest",
+    "react"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@vitest/coverage-v8": "^3.2.4",
+    "vitest": "^3.2.4"
+  }
+}
