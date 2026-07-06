@@ -74,7 +74,7 @@ export class OverpassProvider extends POIProvider {
     let lastError = null;
     for (let attempt = 0; attempt <= this.retries; attempt += 1) {
       if (attempt > 0) {
-        await backoffDelay(this.retryDelay * 2 ** (attempt - 1), signal);
+        await backoffDelay(this.#retryDelayFor(attempt, lastError), signal);
       }
       throwIfAborted(signal);
       const endpoint = this.endpoints[attempt % this.endpoints.length];
@@ -88,6 +88,20 @@ export class OverpassProvider extends POIProvider {
       }
     }
     throw lastError ?? new ProviderError("Overpass request failed");
+  }
+
+  /**
+   * Exponential backoff, with rate limiting treated specially: a 429 means
+   * the server's per-IP quota is exhausted, and hammering it again after
+   * half a second only extends the block. Honor Retry-After when the server
+   * sends it, otherwise wait 4× the normal backoff.
+   */
+  #retryDelayFor(attempt, lastError) {
+    const base = this.retryDelay * 2 ** (attempt - 1);
+    if (lastError?.status === 429) {
+      return lastError.retryAfterMs ?? base * 4;
+    }
+    return base;
   }
 
   async #requestOnce(endpoint, query, signal) {
@@ -126,10 +140,15 @@ export class OverpassProvider extends POIProvider {
       }
 
       if (!response.ok) {
-        throw new ProviderError(`Overpass responded with status ${response.status}`, {
+        const error = new ProviderError(`Overpass responded with status ${response.status}`, {
           status: response.status,
           retryable: response.status === 429 || response.status >= 500,
         });
+        const retryAfter = Number(response.headers?.get?.("retry-after"));
+        if (Number.isFinite(retryAfter) && retryAfter > 0) {
+          error.retryAfterMs = retryAfter * 1000;
+        }
+        throw error;
       }
 
       let payload;

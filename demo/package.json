@@ -1,0 +1,13 @@
+{
+  "name": "nearbyjs-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal standalone demo app for the NearbyJS library.",
+  "type": "module",
+  "scripts": {
+    "start": "npx --yes serve ."
+  },
+  "dependencies": {
+    "nearbyjs": "github:samsyr/nearbyjs"
+  }
+}

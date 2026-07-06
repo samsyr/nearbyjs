@@ -61,6 +61,25 @@ describe("OverpassProvider", () => {
     expect(candidates.length).toBeGreaterThan(0);
   });
 
+  it("exposes the Retry-After header on rate-limit errors", async () => {
+    const rateLimited = new OverpassProvider({
+      endpoints: ["https://x.example"],
+      retries: 0,
+      retryDelay: 1,
+      fetchImpl: async () => ({
+        ok: false,
+        status: 429,
+        headers: { get: (name) => (name === "retry-after" ? "5" : null) },
+        json: async () => ({}),
+      }),
+    });
+    await expect(rateLimited.search(request())).rejects.toMatchObject({
+      status: 429,
+      retryable: true,
+      retryAfterMs: 5000,
+    });
+  });
+
   it("does not retry client errors", async () => {
     const server = new MockOverpassServer({ elements: KOTKA_ELEMENTS });
     server.failNextWith(400, 5);
