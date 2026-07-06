@@ -44,6 +44,27 @@
         color: inherit;
         width: 100%;
       }
+      #search-button {
+        font: inherit;
+        font-weight: 600;
+        width: 100%;
+        padding: 0.55rem 0.6rem;
+        border-radius: 0.5rem;
+        border: 1px solid #15803d;
+        background: #16a34a; /* ready: green — a search can be started */
+        color: #fff;
+        cursor: pointer;
+        transition: background 0.15s ease;
+      }
+      #search-button:hover:not(:disabled) { background: #15803d; }
+      #search-button:disabled {
+        /* searching: gray, de-emphasized, non-interactive */
+        background: #9ca3af;
+        border-color: #9ca3af;
+        color: #f3f4f6;
+        cursor: not-allowed;
+        opacity: 0.8;
+      }
       #status { color: var(--muted); font-size: 0.9rem; min-height: 1.5rem; }
       .card {
         border: 1px solid var(--border);
@@ -73,6 +94,7 @@
             Geolocation search
             <input id="query" placeholder='e.g. "coffee", "apteekki", "K grocery"' autocomplete="off" autofocus />
           </label>
+          <button id="search-button" type="submit">Search</button>
         </form>
 
         <p id="status">Type a search above — it runs automatically.</p>

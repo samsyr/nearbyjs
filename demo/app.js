@@ -72,6 +72,7 @@ function readOptions() {
 const form = document.querySelector("#search-form");
 const coordinatesInput = document.querySelector("#coordinates");
 const queryInput = document.querySelector("#query");
+const searchButton = document.querySelector("#search-button");
 const status = document.querySelector("#status");
 const resultCard = document.querySelector("#result");
 const resultDescription = document.querySelector("#result-description");
@@ -80,6 +81,12 @@ const resultLink = document.querySelector("#result-link");
 
 let abortController = null;
 let debounceTimer = null;
+
+// The Search button is the primary indicator of search state:
+// enabled + green = ready to search, disabled + gray = search in progress.
+function setSearching(isSearching) {
+  searchButton.disabled = isSearching;
+}
 
 function parseCoordinates(text) {
   const [latitude, longitude] = String(text).split(",").map((part) => Number(part.trim()));
@@ -101,22 +108,28 @@ async function search() {
   resultCard.classList.add("hidden");
 
   if (!location) {
+    setSearching(false); // nothing started — stay (or return to) ready
     status.textContent = 'Invalid home coordinates — expected "latitude, longitude".';
     return;
   }
   if (!query) {
+    setSearching(false);
     status.textContent = "Type a search above — it runs automatically.";
     return;
   }
 
   const controller = new AbortController();
   abortController = controller;
+  setSearching(true);
   status.textContent = `Searching for “${query}”…`;
   const started = Date.now();
 
+  // findNearest never throws — failures resolve to null — so the button is
+  // always re-enabled below once this (still-current) search completes.
   const poi = await findNearest(location, { query, signal: controller.signal, ...readOptions() });
-  if (controller.signal.aborted) return; // superseded by a newer search
+  if (controller.signal.aborted) return; // superseded — the newer search owns the button state
 
+  setSearching(false);
   const elapsed = ((Date.now() - started) / 1000).toFixed(1);
   if (poi) {
     status.textContent = `Found in ${elapsed} s:`;
