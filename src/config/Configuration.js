@@ -6,7 +6,7 @@
 
 export const DEFAULT_OVERPASS_ENDPOINTS = Object.freeze([
   "https://overpass-api.de/api/interpreter",
-  "https://overpass.kumi.systems/api/interpreter",
+  "https://overpass.osm.ch/api/interpreter",
 ]);
 
 export const DEFAULT_CONFIG = Object.freeze({
